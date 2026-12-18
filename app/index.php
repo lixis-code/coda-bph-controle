@@ -3,11 +3,14 @@ require_once 'inc/page.inc.php';
 
 const DEFAULT_ALLUMETTE =21;
 
-$nb_allumette=DEFAULT_ALLUMETTE;
+$nbAllumette=DEFAULT_ALLUMETTE;
 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE);
+}
 
 $allumette="";
-for($i = 1; $i<=$nb_allumette; $i++){
+for($i = 1; $i<=$nbAllumette; $i++){
     $allumette .="<p>allumette {$i}<p>\n";
 }
 
@@ -18,8 +21,8 @@ $html = <<<HTML
         $allumette
     </div>
     <form action="/" method="post">
-        <input type="" name="remaining" value="">
-        <input type="hidden" name="remaining" value="">
+        <input type="number" min="1" max="3" name="remaining" value="">
+        <input type="hidden" name="nbCourAll" value="">
     </form>
 HTML;
 
