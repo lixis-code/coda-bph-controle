@@ -6,7 +6,13 @@ const DEFAULT_ALLUMETTE =21;
 $nbAllumette=DEFAULT_ALLUMETTE;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE);
+    $take = (int) htmlspecialchars($_POST["take"] ?? 1);
+    $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE)-$take;
+}
+
+$php=0;
+if($nbAllumette>=3){
+    $php=random_int(1,3);
 }
 
 $allumette="";
@@ -21,8 +27,9 @@ $html = <<<HTML
         $allumette
     </div>
     <form action="/" method="post">
-        <input type="number" min="1" max="3" name="remaining" value="">
-        <input type="hidden" name="nbCourAll" value="">
+        <input type="number" min="1" max="3" name="take" value="0">
+        <input type="hidden" name="nbCourAll" value="$nbAllumette">
+        <button type="submit">envoie</button>
     </form>
 HTML;
 
