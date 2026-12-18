@@ -4,16 +4,32 @@ require_once 'inc/page.inc.php';
 const DEFAULT_ALLUMETTE =21;
 
 $nbAllumette=DEFAULT_ALLUMETTE;
+$take=0;
+$phps="";
+$php=0;
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $take = (int) htmlspecialchars($_POST["take"] ?? 1);
-    $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE)-$take;
+    if($nbAllumette>=3){
+        $php=random_int(1,3);
+        $phps.="<p>php retire".$php."allumette</p>";
+    } else {
+        if($nbAllumette===2){
+            $php=random_int(1,2);
+            $phps.="<p>php retire".$php."allumette</p>";
+        } else {
+            if($nbAllumette===1){
+                $php=1;
+                $phps.="<p>php retire".$php."allumette</p>";
+            } else {
+                $phps.="<p>php a perdu</p>";
+            }
+        }
+    }
+    $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE)-$take-$php;
 }
 
-$php=0;
-if($nbAllumette>=3){
-    $php=random_int(1,3);
-}
+
 
 $allumette="";
 for($i = 1; $i<=$nbAllumette; $i++){
@@ -23,6 +39,7 @@ for($i = 1; $i<=$nbAllumette; $i++){
 $page = new HTMLPage('Le jeu des allumettes');
 
 $html = <<<HTML
+    $phps
     <div>
         $allumette
     </div>
