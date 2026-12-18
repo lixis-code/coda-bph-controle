@@ -28,6 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
     $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE)-$take-$php;
 }
+//verif mais marche pas 
 if($php===0){
     $phps.="\n<p>vous avez gagner</p>";
 } else {
