@@ -22,14 +22,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $php=1;
                 $phps.="<p>php retire".$php."allumette</p>";
             } else {
-                $phps.="<p>php a perdu</p>";
+                $php=0;
             }
         }
     }
     $nbAllumette = (int) htmlspecialchars($_POST["nbCourAll"] ?? DEFAULT_ALLUMETTE)-$take-$php;
 }
-
-
+if($php===0){
+    $phps.="\n<p>vous avez gagner</p>";
+} else {
+    if($nbAllumette==0){
+        $phps.="\n<p>vous avez perdu</p>";
+    }
+}
 
 $allumette="";
 for($i = 1; $i<=$nbAllumette; $i++){
